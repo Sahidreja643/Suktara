@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Suktara ❤️</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:radial-gradient(circle at top,#481328,#09050b 75%);
+ color:white;font-family:Georgia,serif;
+ text-align:center;min-height:100vh;overflow-x:hidden;
+}
+button,.gallery-button{
+ display:inline-block;padding:14px 24px;margin:12px;
+ border:0;border-radius:30px;
+ background:linear-gradient(45deg,#a9003b,#ed4776);
+ color:white;font-size:16px;cursor:pointer;
+}
+input{
+ padding:13px;border-radius:20px;
+ border:1px solid #dc7596;
+ background:#180b13;color:white;
+ width:90%;max-width:280px;margin:10px;
+}
+.screen{
+ display:none;min-height:100vh;padding:55px 18px 100px;
+ align-items:center;justify-content:center;flex-direction:column;
+}
+.screen.active{display:flex}
+h1{font-size:clamp(28px,7vw,43px);color:#ff9fbb;margin:20px}
+p{font-size:18px;line-height:1.9;max-width:550px}
+.small{font-size:13px;color:#d5a8b8;margin:10px}
+.photo{
+ width:min(82vw,340px);height:400px;object-fit:cover;
+ border-radius:22px;border:2px solid #e58ba8;
+ box-shadow:0 0 35px #ed477655;
+}
+.rose-area{position:relative;width:260px;height:330px;margin:20px}
+.rose{
+ position:absolute;top:15px;left:50%;
+ width:120px;height:140px;
+ transform:translateX(-50%);
+ animation:sway 3s ease-in-out infinite;
+}
+.petal{
+ position:absolute;width:52px;height:65px;
+ border-radius:65% 35% 65% 35%;
+ background:radial-gradient(ellipse at 35% 30%,#ffb0c0,#ed003e 65%,#64001c);
+ box-shadow:inset -5px -6px 12px #60001b;
+}
+.p1{top:30px;left:35px;transform:rotate(-35deg)}
+.p2{top:30px;right:30px;transform:rotate(35deg)}
+.p3{top:5px;left:35px;transform:rotate(15deg)}
+.p4{top:48px;left:8px;transform:rotate(-75deg)}
+.p5{top:48px;right:5px;transform:rotate(75deg)}
+.p6{top:35px;left:38px;width:45px;height:52px}
+.stem{
+ position:absolute;top:130px;left:126px;width:7px;height:190px;
+ background:linear-gradient(90deg,#174b22,#68a84c,#174b22);
+ border-radius:10px;
+}
+.leaf{
+ position:absolute;width:65px;height:28px;
+ background:linear-gradient(#69a94d,#174d24);
+ border-radius:100% 0 100% 0;
+}
+.leaf.one{top:190px;left:125px;transform:rotate(-25deg)}
+.leaf.two{top:235px;left:65px;transform:rotate(25deg) scaleX(-1)}
+@keyframes sway{
+ 0%,100%{rotate:-5deg;scale:1}
+ 50%{rotate:5deg;scale:1.08}
+}
+.falling{
+ position:fixed;top:-35px;pointer-events:none;z-index:2;
+ animation:fall linear infinite;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(720deg);opacity:.1}
+}
+.settings{
+ position:fixed;bottom:12px;right:12px;z-index:10;
+ border:1px solid #dc7596;background:#29101c;
+}
+#settingsPanel{
+ display:none;position:fixed;bottom:70px;right:12px;
+ width:min(320px,92vw);padding:20px;background:#1b0b14;
+ border:1px solid #d66b90;border-radius:20px;z-index:20;
+ box-shadow:0 0 25px #000;
+}
+#settingsPanel h3{color:#ff9fbb;margin:8px}
+#preview{
+ display:none;width:140px;height:150px;
+ object-fit:cover;border-radius:12px;
+ margin:12px auto;border:1px solid pink;
+}
+#newPhoto{display:none}
+.gallery-button{width:90%;max-width:280px}
+</style>
+</head>
+
+<body>
+
+<div id="login" class="screen active">
+ <h1>Welcome ❤️</h1>
+ <p>A Little Surprise For Suktara</p>
+ <input id="password" type="password" placeholder="Enter Password">
+ <button onclick="login()">Open My Surprise ❤️</button>
+ <p id="error" class="small"></p>
+</div>
+
+<div id="photoScreen" class="screen">
+ <h1>For You, Suktara ❤️</h1>
+ <img id="mainPhoto" class="photo" src="suktara.jpg" alt="Suktara">
+ <p>এই ছোট্ট উপহারটি শুধু তোমার জন্য।</p>
+ <button onclick="showScreen('sorryScreen')">Continue ❤️</button>
+</div>
+
+<div id="sorryScreen" class="screen">
+ <h1>I'm Sorry, Suktara</h1>
+ <p>
+ যদি কখনো আমার কোনো কথা বা কাজে তোমার মন খারাপ হয়ে থাকে,
+ তাহলে সত্যিই দুঃখিত। তোমার অনুভূতিকে আমি সম্মান করি।
+ আমাকে ক্ষমা করে দিও। ❤️
+ </p>
+ <button onclick="showScreen('loveScreen')">Next ❤️</button>
+</div>
+
+<div id="loveScreen" class="screen">
+ <h1>My Feelings For You ❤️</h1>
+ <p>
+ Suktara, তুমি আমার কাছে খুব স্পেশাল।
+ তোমার হাসি এবং তোমার ভালো থাকা আমার কাছে অনেক মূল্যবান।
+ I miss you. I care about you.
+ I love you so much, Suktara. ❤️
+ </p>
+ <button onclick="showScreen('roseScreen')">A Rose For You 🌹</button>
+</div>
+
+<div id="roseScreen" class="screen">
+ <h1>A Rose For You 🌹</h1>
+ <div class="rose-area">
+  <div class="rose">
+   <div class="petal p1"></div>
+   <div class="petal p2"></div>
+   <div class="petal p3"></div>
+   <div class="petal p4"></div>
+   <div class="petal p5"></div>
+   <div class="petal p6"></div>
+  </div>
+  <div class="stem"></div>
+  <div class="leaf one"></div>
+  <div class="leaf two"></div>
+ </div>
+ <p>একটি গোলাপ, তোমার জন্য। ❤️</p>
+ <button onclick="speakMessage()">Play Voice 🔊</button>
+ <button onclick="showScreen('finalScreen')">Continue</button>
+</div>
+
+<div id="finalScreen" class="screen">
+ <h1>I LOVE YOU, SUKTARA ❤️</h1>
+ <p>You Are Special! 🌹</p>
+</div>
+
+<button class="settings" onclick="toggleSettings()">⚙ Settings</button>
+
+<div id="settingsPanel">
+ <h3>⚙ Photo Settings</h3>
+ <p class="small">ছবি পরিবর্তনের পাসওয়ার্ড দাও</p>
+
+ <input id="ownerKey" type="password" placeholder="Photo Password">
+
+ <label for="newPhoto" class="gallery-button">
+   🖼️ গ্যালারি থেকে ছবি বেছে নাও
+ </label>
+
+ <input
+   id="newPhoto"
+   type="file"
+   accept="image/*"
+   onchange="previewPhoto()"
+ >
+
+ <img id="preview" alt="Selected photo preview">
+
+ <button onclick="changePhoto()">Save New Photo ❤️</button>
+ <p id="settingsMessage" class="small"></p>
+ <button onclick="toggleSettings()">Close</button>
+</div>
+
+<script>
+const SITE_PASSWORD="786088";
+const PHOTO_PASSWORD="405098";
+
+let selectedPhoto=null;
+let previewURL=null;
+
+function login(){
+ const value=document.getElementById("password").value;
+ if(value===SITE_PASSWORD){
+  showScreen("photoScreen");
+ }else{
+  document.getElementById("error").textContent="Wrong Password!";
+ }
+}
+
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+
+function toggleSettings(){
+ const panel=document.getElementById("settingsPanel");
+ panel.style.display=panel.style.display==="block"?"none":"block";
+}
+
+function previewPhoto(){
+ const file=document.getElementById("newPhoto").files[0];
+ const msg=document.getElementById("settingsMessage");
+
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  msg.textContent="শুধু ছবির ফাইল নির্বাচন করো।";
+  return;
+ }
+
+ selectedPhoto=file;
+
+ if(previewURL)URL.revokeObjectURL(previewURL);
+ previewURL=URL.createObjectURL(file);
+
+ const preview=document.getElementById("preview");
+ preview.src=previewURL;
+ preview.style.display="block";
+
+ msg.textContent="ছবি নির্বাচন হয়েছে। এবার Save চাপো।";
+}
+
+function changePhoto(){
+ const owner=document.getElementById("ownerKey").value;
+ const msg=document.getElementById("settingsMessage");
+
+ if(owner!==PHOTO_PASSWORD){
+  msg.textContent="ভুল পাসওয়ার্ড!";
+  return;
+ }
+
+ if(!selectedPhoto){
+  msg.textContent="আগে গ্যালারি থেকে ছবি বেছে নাও।";
+  return;
+ }
+
+ const reader=new FileReader();
+
+ reader.onload=function(){
+  try{
+   localStorage.setItem("suktaraPhoto",reader.result);
+   document.getElementById("mainPhoto").src=reader.result;
+   msg.textContent="ছবি এই ব্রাউজারে সেভ হয়েছে। ❤️";
+  }catch(error){
+   msg.textContent="ছবিটি অনেক বড়। ছোট ছবি ব্যবহার করো।";
+  }
+ };
+
+ reader.readAsDataURL(selectedPhoto);
+}
+
+function loadSavedPhoto(){
+ const saved=localStorage.getItem("suktaraPhoto");
+ if(saved){
+  document.getElementById("mainPhoto").src=saved;
+ }
+}
+loadSavedPhoto();
+
+function speakMessage(){
+ if(!("speechSynthesis" in window)){
+  alert("Voice is not supported in this browser.");
+  return;
+ }
+
+ speechSynthesis.cancel();
+
+ const message=new SpeechSynthesisUtterance(
+  "I miss you, Suktara. তুমি আমার কাছে খুব স্পেশাল। I love you so much, Suktara."
+ );
+
+ message.lang="en-IN";
+ message.pitch=1.15;
+ message.rate=0.85;
+
+ const voices=speechSynthesis.getVoices();
+ const voice=voices.find(v=>v.lang.toLowerCase().startsWith("bn"))
+  ||voices.find(v=>v.lang.toLowerCase().startsWith("en-in"))
+  ||voices.find(v=>v.lang.toLowerCase().startsWith("en"));
+
+ if(voice)message.voice=voice;
+ speechSynthesis.speak(message);
+}
+
+for(let i=0;i<28;i++){
+ const p=document.createElement("div");
+ p.className="falling";
+ p.textContent="🌹";
+ p.style.left=Math.random()*100+"vw";
+ p.style.animationDuration=(5+Math.random()*8)+"s";
+ p.style.animationDelay=(Math.random()*8)+"s";
+ p.style.fontSize=(12+Math.random()*16)+"px";
+ document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
